@@ -22,14 +22,15 @@
 @media (hover: hover) { .welcome-parts li button:hover strong { text-decoration: underline 1.5px; text-underline-offset: 4px; } }
 
 @media (min-width: 900px) {
-  .welcome { max-width: 1440px; grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(48px, 7vw, 120px); padding: 48px 64px 56px; }
-  .welcome > .logo { grid-column: 1 / -1; }
+  .welcome { max-width: 1440px; grid-template: auto 1fr auto / minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(48px, 7vw, 120px); padding: 48px 64px 56px; }
+  .welcome > :is(.logo, .signature) { grid-column: 1 / -1; }
   .welcome-words, .welcome-parts { align-self: end; }
   .welcome-parts { max-width: 36rem; }
   .welcome h1 { width: max-content; font-size: clamp(4.5rem, 8.3vw, 8.5rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .lane b { animation: in-step 1100ms var(--ease) 150ms backwards; }
+  .welcome .signature { animation: appear 900ms 600ms ease-out backwards; } /* after the drawing has settled, once */
   @keyframes in-step { from { translate: calc(var(--off) * 1cqw) 0; } }
 }
 

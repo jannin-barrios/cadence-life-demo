@@ -3,6 +3,7 @@ import { brand } from '../brand'
 import type { View } from '../ui/App'
 import { Icon, type IconName } from '../ui/Icon'
 import { Logo } from '../ui/Logo'
+import { Signature } from '../ui/Signature'
 
 /** Each part of life: where it opens, what there is to see, and its hours in the drawing, as [start, length] in hundredths of the day. */
 const PARTS: { name: string; opens: View; icon: IconName; area: string; about: string; hours: [number, number][] }[] = [
@@ -43,6 +44,7 @@ export function Welcome({ where, onExplore }: { where: string; onExplore: (first
         </ul>
         <p className="hint">Change anything. {where}</p>
       </section>
+      <Signature />
     </main>
   )
 }

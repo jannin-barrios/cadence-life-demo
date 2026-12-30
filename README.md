@@ -127,13 +127,6 @@ Vite prints the local address to open. No environment file is needed.
 | `npm test` | Runs the unit tests |
 | `npm run test:e2e` | Builds the site and runs the end-to-end tests. It uses the Google Chrome installed on your computer |
 
-## Roadmap
-
-Planned, not built yet:
-
-- Load each area only when it is opened, to make the first visit lighter.
-- Review the whole demo with a screen reader and with larger text sizes.
-
 ## License
 
 No license has been chosen for this code yet, so it is not open source at the moment. You are welcome to read it and to try the demo.

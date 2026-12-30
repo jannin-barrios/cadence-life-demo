@@ -55,6 +55,25 @@ test('the drawing of the introduction moves once, and stands still for who asks 
   expect(await moves()).toBe('in-step')
 })
 
+test('is signed once in the introduction and once in More, and waits for nobody', async ({ page }) => {
+  const signature = page.getByText('made by nini', { exact: true })
+  const moves = () => signature.evaluate((e) => getComputedStyle(e).animationName)
+  await page.goto('/')
+  await expect(signature).toHaveCount(1)
+  expect(await moves()).toBe('none') // Reduce Motion is on
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  expect(await moves()).toBe('appear')
+  await page.reload()
+  await page.getByRole('button', { name: 'Explore the demo' }).click({ timeout: 1000 })
+  for (const name of ['Home', 'Calendar', 'Goals', 'Money', 'Food', 'Movement', 'Reading', 'Routines', 'Data']) {
+    await screen(page, name)
+    await expect(signature, name).toHaveCount(0)
+  }
+  await screen(page, 'More')
+  await expect(signature).toHaveCount(1)
+  expect(await moves()).toBe('none')
+})
+
 test('two visitors never see each other, and a reset brings the first example back', async ({ page, browser, baseURL }) => {
   const other = await (await browser.newContext({ baseURL, viewport: page.viewportSize() })).newPage()
   await Promise.all([explore(page), explore(other)])
@@ -75,6 +94,20 @@ test('two visitors never see each other, and a reset brings the first example ba
   await expect(page.getByText('Un verano en la pista nueve').first()).toBeVisible()
   await expect(page.getByText('A book of the first visitor')).toHaveCount(0)
   await other.context().close()
+})
+
+test('food is written down by hand, and nothing offers a microphone that cannot work here', async ({ page }) => {
+  await explore(page)
+  await screen(page, 'Food')
+  await page.getByRole('button', { name: 'Log food' }).click()
+  await expect(dialog(page)).toBeVisible()
+  await expect(page.getByRole('button', { name: /dictate/i })).toHaveCount(0)
+  await dialog(page).getByLabel('What', { exact: true }).fill('Toast with tomato')
+  await dialog(page).getByRole('button', { name: 'Save' }).click()
+  await expect(dialog(page)).toHaveCount(0)
+  await page.reload()
+  await screen(page, 'Food')
+  await expect(page.getByText('Toast with tomato').first()).toBeVisible()
 })
 
 test('starts again by itself after a week, when its days are over', async ({ page }) => {
