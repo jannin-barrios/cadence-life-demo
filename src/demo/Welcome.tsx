@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 import { brand } from '../brand'
+import { NiniSignature } from '../nini/NiniSignature'
 import type { View } from '../ui/App'
 import { Icon, type IconName } from '../ui/Icon'
 import { Logo } from '../ui/Logo'
-import { Signature } from '../ui/Signature'
 
 /** Each part of life: where it opens, what there is to see, and its hours in the drawing, as [start, length] in hundredths of the day. */
 const PARTS: { name: string; opens: View; icon: IconName; area: string; about: string; hours: [number, number][] }[] = [
@@ -19,7 +19,7 @@ const PARTS: { name: string; opens: View; icon: IconName; area: string; about: s
 export function Welcome({ where, onExplore }: { where: string; onExplore: (first: View) => void }) {
   return (
     <main className="welcome">
-      <Logo />
+      <div className="welcome-top"><Logo /><NiniSignature opening /></div>
       <div className="welcome-words">
         <h1>{brand.tagline.replace(/\.$/, '')}</h1>
         <p>A personal life operating system that brings together planning, goals, money, food, movement and reading.</p>
@@ -44,7 +44,6 @@ export function Welcome({ where, onExplore }: { where: string; onExplore: (first
         </ul>
         <p className="hint">Change anything. {where}</p>
       </section>
-      <Signature />
     </main>
   )
 }

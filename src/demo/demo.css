@@ -1,5 +1,7 @@
 /* Only for the public demo: its introduction, and the label that says the data is invented. */
 .welcome { min-height: 100vh; min-height: 100dvh; display: grid; align-content: start; gap: 56px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom)); }
+.welcome-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; --nini-opening-size: 1; }
+.welcome-top .nini-signature { margin-top: 2px; font-size: 0.875rem; } /* on the line of "cadence" */
 .welcome-words { display: grid; justify-items: start; gap: 20px; max-width: 34rem; }
 .welcome h1 { margin-left: -0.05em; font-size: clamp(3.25rem, 17vw, 6rem); line-height: 0.95; letter-spacing: -0.055em; color: var(--accent-deep); }
 .welcome-words > p:not(.hint) { font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
@@ -21,16 +23,18 @@
 .lane::after { content: ''; position: absolute; left: calc(38% - 1px); inset-block: 0; width: 2px; border-radius: 1px; background: var(--ink); }
 @media (hover: hover) { .welcome-parts li button:hover strong { text-decoration: underline 1.5px; text-underline-offset: 4px; } }
 
+/* How much larger the credit opens, without touching Cadence's logo. */
+@media (min-width: 360px) { .welcome-top { --nini-opening-size: 1.4; } }
+@media (min-width: 600px) { .welcome-top { --nini-opening-size: 2.2; } }
 @media (min-width: 900px) {
-  .welcome { max-width: 1440px; grid-template: auto 1fr auto / minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(48px, 7vw, 120px); padding: 48px 64px 56px; }
-  .welcome > :is(.logo, .signature) { grid-column: 1 / -1; }
+  .welcome { max-width: 1440px; grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(48px, 7vw, 120px); padding: 48px 64px 56px; }
+  .welcome-top { grid-column: 1 / -1; --nini-opening-size: 2.4; }
   .welcome-words, .welcome-parts { align-self: end; }
   .welcome-parts { max-width: 36rem; }
   .welcome h1 { width: max-content; font-size: clamp(4.5rem, 8.3vw, 8.5rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .lane b { animation: in-step 1100ms var(--ease) 150ms backwards; }
-  .welcome .signature { animation: appear 900ms 600ms ease-out backwards; } /* after the drawing has settled, once */
   @keyframes in-step { from { translate: calc(var(--off) * 1cqw) 0; } }
 }
 

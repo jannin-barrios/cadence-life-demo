@@ -358,10 +358,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--nini-violet-deep) 32%, t
   .danger:not(:disabled):hover { color: var(--error); }
 }
 
-/* The designer's signature. */
-.signature { font-size: 0.8125rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; color: color-mix(in srgb, var(--nini-violet) 72%, white); }
-.signature b { font-weight: 700; }
-.account + .signature { margin: 40px 4px 0; }
+.account + .nini-signature { margin: 44px 4px 0; }
 
 /*
  * Motion, in Nini's language: a square lands when something is done, a selection sweeps over its name,

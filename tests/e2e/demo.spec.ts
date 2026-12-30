@@ -55,23 +55,35 @@ test('the drawing of the introduction moves once, and stands still for who asks 
   expect(await moves()).toBe('in-step')
 })
 
-test('is signed once in the introduction and once in More, and waits for nobody', async ({ page }) => {
-  const signature = page.getByText('made by nini', { exact: true })
-  const moves = () => signature.evaluate((e) => getComputedStyle(e).animationName)
+test('is signed in the introduction and in More: it opens once, waits for nobody and leads to Nini', async ({ page, context }) => {
+  await context.route('https://nini-digital-studio.netlify.app/**', (route) => route.fulfill({ contentType: 'text/html', body: 'Nini' }))
+  const credit = page.getByRole('link', { name: 'made by nini' })
+  const moves = () => credit.evaluate((e) => e.getAnimations({ subtree: true }).filter((a) => 'animationName' in a).length)
+  const leads = async () => {
+    await expect(credit).toHaveCount(1)
+    await expect(credit).toHaveAttribute('rel', 'noopener noreferrer')
+    const [nini] = await Promise.all([context.waitForEvent('page'), credit.click()])
+    await expect(nini).toHaveURL('https://nini-digital-studio.netlify.app/')
+    await nini.close()
+  }
   await page.goto('/')
-  await expect(signature).toHaveCount(1)
-  expect(await moves()).toBe('none') // Reduce Motion is on
+  expect(await moves()).toBe(0) // Reduce Motion is on
+  await leads()
+
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  expect(await moves()).toBe('appear')
   await page.reload()
+  expect(await credit.evaluate((e) => Math.max(...e.getAnimations({ subtree: true }).map((a) => Number(a.effect!.getComputedTiming().endTime))))).toBeLessThanOrEqual(2000)
   await page.getByRole('button', { name: 'Explore the demo' }).click({ timeout: 1000 })
   for (const name of ['Home', 'Calendar', 'Goals', 'Money', 'Food', 'Movement', 'Reading', 'Routines', 'Data']) {
     await screen(page, name)
-    await expect(signature, name).toHaveCount(0)
+    await expect(credit, name).toHaveCount(0)
   }
   await screen(page, 'More')
-  await expect(signature).toHaveCount(1)
-  expect(await moves()).toBe('none')
+  expect(await moves()).toBe(0)
+  await leads()
+  await page.getByRole('button', { name: 'Introduction' }).click()
+  await expect(page.getByRole('button', { name: 'Explore the demo' })).toBeVisible()
+  expect(await moves()).toBe(0) // it has already opened
 })
 
 test('two visitors never see each other, and a reset brings the first example back', async ({ page, browser, baseURL }) => {

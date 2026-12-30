@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
+import { NiniSignature } from '../nini/NiniSignature'
 import { Icon, type IconName } from './Icon'
-import { Signature } from './Signature'
 
 type Item = { name: string; icon: IconName; about: string; onOpen: () => void }
 
@@ -25,7 +25,7 @@ export function MoreView({ top, items, account }: { top: ReactNode; items: Item[
           ))}
         </ul>
         <div className="account">{account}</div>
-        <Signature />
+        <NiniSignature />
       </main>
     </div>
   )
