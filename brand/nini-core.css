@@ -1,0 +1,20 @@
+/*
+ * The shared identity of Nini Digital Studio and its products. Nini's website, Cadence and whatever comes next start from here.
+ * Source: Nini's brand sheet, "identidad v1". These values are exact. A product may only change how much of each it uses,
+ * and may only make tints with white, black or transparency, so the hue never changes.
+ */
+:root {
+  --nini-violet-deep: #2e1043;
+  --nini-violet: #4e1f6e;
+  --nini-aqua: #4df0d0;
+  --nini-ink: #0e0a1a;
+  --nini-cream: #f6f0e4;
+  --nini-paper: #f2f0ec;
+
+  --nini-font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif; /* 800 for logos, 700 for titles, 400 to 600 for text */
+  --nini-font-code: 'JetBrains Mono', ui-monospace, Menlo, monospace; /* 500, for the studio's own tag. Cadence does not use it. */
+
+  /* The signature dot: a square as wide as the stem of the "i", standing on the baseline. Measured on the brand sheet. */
+  --nini-dot: 0.15em;
+  --nini-dot-gap: 0.135em;
+}

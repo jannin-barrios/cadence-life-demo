@@ -1,0 +1,16 @@
+/* Savings. The bar is what is really there. The budget is only its length. */
+.pockets > .panel:is(ul) { padding: 4px 20px; }
+.pockets li { display: grid; gap: 8px; padding: 14px 0 10px; }
+.pockets li + li { border-top: 1px solid var(--line); }
+:is(.pockets, .goal-panel) progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--tint); }
+:is(.pockets, .goal-panel) progress::-webkit-progress-bar { background: var(--tint); }
+:is(.pockets, .goal-panel) progress::-webkit-progress-value { border-radius: 4px; background: var(--aqua); }
+:is(.pockets, .goal-panel) progress::-moz-progress-bar { background: var(--aqua); }
+.pocket-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
+.pocket-facts dt { font-size: 0.8125rem; color: var(--soft); }
+.pocket-facts dd { font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pocket-moves li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0 6px; padding: 6px 0; font-size: 0.9375rem; }
+.pocket-moves li + li { border-top: 1px solid var(--line); }
+.pocket-moves small { display: block; font-size: 0.8125rem; color: var(--soft); }
+.pocket-moves strong { font-variant-numeric: tabular-nums; }
+.pocket-moves .light { margin-right: -14px; padding: 0 14px; font-size: 0.875rem; }

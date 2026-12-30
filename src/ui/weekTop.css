@@ -1,0 +1,32 @@
+/* Above the hours: what belongs to a day without taking its time, and what any day of the week can do. One quiet surface, two short lists. */
+.week-top { display: grid; gap: 0 28px; padding: 6px 18px; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.week-top:empty { display: none; }
+.week-top section { align-content: start; min-width: 0; padding: 8px 0; }
+.week-top section + section { border-top: 1px solid var(--line); }
+.week-top h2 { padding: 0 0 2px; font-size: 0.9375rem; }
+.week-top li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.week-top li + li { border-top: 1px solid var(--line); }
+.row-title { display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; min-height: 44px; padding: 5px 0; border: 0; border-radius: 8px; text-align: left; font-size: 0.9375rem; line-height: 1.3; }
+.row-title > span { display: grid; min-width: 0; }
+.row-title strong { font-weight: 600; overflow-wrap: anywhere; }
+.row-title small { font-size: 0.8125rem; font-weight: 400; color: var(--soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.row-title time { flex: none; width: 48px; font-size: 0.8125rem; font-weight: 500; color: var(--soft); }
+.row-title .icon { flex: none; width: 17px; height: 17px; color: var(--accent); }
+.week-top li:is(.completed, .reached) strong { font-weight: 500; color: var(--soft); }
+.week-top li:is(.skipped, .not_completed) strong { font-weight: 500; color: var(--soft); text-decoration: line-through; }
+.undo { flex: none; min-height: 44px; padding: 0 10px; font-size: 0.8125rem; }
+.tick-box { display: grid; flex: none; place-items: center; width: 44px; min-height: 44px; margin: 0 -9px; padding: 0; border: 0; border-radius: 12px; }
+.tick-box i { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid color-mix(in srgb, var(--nini-violet-deep) 34%, white); border-radius: 8px; background: var(--surface); }
+.tick-box .icon { width: 19px; height: 19px; stroke-width: 2.8; color: var(--ink); }
+.tick-box.completed i { border-color: transparent; background: var(--aqua); }
+.tick-box:is(.skipped, .not_completed) i { border: 1.5px dashed var(--line-strong); background: none; }
+:is(.week-top, .checklist) .fold summary { min-height: 44px; font-size: 0.8125rem; color: var(--soft); }
+:is(.week-top, .checklist) .fold[open] { gap: 0; }
+@media (min-width: 900px) {
+  .week-top:has(section + section) { grid-template-columns: 1fr 1fr; }
+  .week-top section + section { border-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tick-box i { transition: transform var(--quick) var(--ease); }
+  .tick-box:active i { transform: scale(0.88); }
+}

@@ -1,0 +1,35 @@
+/* One quiet list for the day. What waits is first, and what is answered or comes later folds away. */
+.checklist h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.list-day { display: flex; align-items: center; gap: 4px; font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+.list-day > span { min-width: 84px; text-align: center; }
+.to-check { font-size: 0.9375rem; color: var(--soft); }
+.to-check strong { font-size: 1.375rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.check-groups { display: grid; gap: 14px 40px; margin-top: 10px; }
+.check-groups section { align-content: start; min-width: 0; }
+.checklist h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding-bottom: 2px; font-size: 0.8125rem; font-weight: 600; color: var(--soft); }
+.checklist h3 .link { min-height: 0; font-size: 0.8125rem; }
+.checklist li + li { border-top: 1px solid var(--line); }
+.check-line, .check-folds li.completed, .check-folds li.skipped { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.checklist .row-title { min-height: 52px; }
+.checklist .row-title small { -webkit-line-clamp: 2; }
+.checklist .row-title time { display: inline; width: auto; margin-right: 7px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.checklist .late small { color: var(--error); }
+.answer { flex: none; min-width: 68px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 99px; background: var(--accent-soft); font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+.checklist li .actions { padding: 0 0 8px 20px; }
+.checklist li:is(.completed, .skipped) strong { font-weight: 500; color: var(--soft); }
+.check-folds { display: grid; justify-items: stretch; margin-top: 10px; border-top: 1px solid var(--line); }
+.check-folds > .link { min-height: 44px; font-size: 0.875rem; }
+.checklist .fold summary span { flex: none; }
+.checklist .fold summary small { flex: 0 1 auto; min-width: 0; overflow: hidden; font-size: 0.8125rem; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 900px) {
+  /* Side by side, each group whole, in the same order down each column. */
+  .check-groups { display: block; columns: 2 320px; column-gap: 48px; }
+  .check-groups section { break-inside: avoid; margin-bottom: 14px; }
+  .answer { min-height: 38px; }
+  .check-folds ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .checklist .check-folds li { border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer { transition: transform var(--quick) var(--ease), background-color var(--quick); }
+  .answer:active { transform: scale(0.94); background: var(--aqua); }
+}

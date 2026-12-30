@@ -1,0 +1,172 @@
+/* Home: the day, the days ahead, the month's money, today's food and the week's movement. */
+.home main { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.home main > * { grid-column: 1 / -1; }
+.tile { align-content: start; gap: 6px; padding: 18px; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.tile h2 { padding: 0; font-size: 1.0625rem; }
+.tile h2 .icon { align-self: center; color: var(--word); }
+.figure { font-size: 2.125rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.figure span { margin-left: 0.2em; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; color: var(--soft); }
+.now-tile { padding-bottom: 10px; background: var(--accent-soft); box-shadow: none; } /* the one card that stands out */
+.now-tile .link { justify-self: center; color: var(--soft); }
+
+/* The day in numbers, then by the hour */
+.day-tile { gap: 18px; padding: 20px 18px 12px; }
+.in-numbers { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 20px; }
+.in-numbers dl { margin-top: 6px; }
+.in-numbers dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; font-size: 0.875rem; }
+.in-numbers dt { color: var(--soft); }
+.in-numbers dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ring { display: block; width: 100%; }
+.part { stroke: color-mix(in srgb, var(--mark, var(--line-strong)) 30%, var(--surface)); }
+.part.completed { stroke: var(--mark); }
+.part.partly { stroke: color-mix(in srgb, var(--mark) 62%, var(--surface)); }
+.part:is(.skipped, .not_completed) { stroke: var(--tint); }
+.ring-number { font-size: 27px; font-weight: 700; letter-spacing: -0.04em; fill: var(--ink); }
+.ring-of { font-size: 10px; font-weight: 500; fill: var(--soft); }
+
+.rhythm { --names: 76px; --row: 22px; position: relative; padding-left: var(--names); }
+.rhythm ul { position: absolute; inset: 0 0 auto; }
+.rhythm li { height: var(--row); font-size: 0.8125rem; line-height: var(--row); color: var(--soft); text-transform: capitalize; }
+.rhythm li::after { content: ''; position: absolute; left: var(--names); right: 0; height: 1px; margin-top: calc(var(--row) / 2); background: var(--line); }
+.beats { position: relative; height: calc(6 * var(--row)); cursor: pointer; touch-action: manipulation; }
+.beat {
+  position: absolute; top: calc(var(--track) * var(--row) + 4px); height: 14px; min-height: 0; padding: 0; border: 0; border-radius: 5px;
+  background: linear-gradient(var(--mark) 0 0) no-repeat 0 / 0% 100% color-mix(in srgb, var(--mark) 38%, var(--surface));
+}
+.beat.any-time { top: calc(var(--track) * var(--row) + 7px); height: 8px; border-radius: 4px; }
+.beat.completed { background-size: 100% 100%; }
+.beat.partly { background-size: 50% 100%; }
+.beat:is(.skipped, .not_completed) { background: var(--surface); outline: 1px dashed var(--line-strong); outline-offset: -1px; }
+.beat[aria-pressed='true'] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.beat:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.playhead { position: absolute; top: -4px; bottom: 0; width: 2px; border-radius: 1px; background: var(--ink); pointer-events: none; }
+.playhead::before { content: ''; position: absolute; top: -2px; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+.hours { position: relative; height: 22px; font-size: 0.75rem; line-height: 22px; font-variant-numeric: tabular-nums; color: var(--soft); }
+.hours span { position: absolute; transform: translateX(-50%); }
+
+/* Movement: a soft aqua card, with the week as its picture. */
+.tile.movement { background: var(--aqua-soft); box-shadow: none; }
+.tile.movement .lines li { border-color: color-mix(in srgb, var(--aqua-deep) 16%, transparent); }
+.tile.movement .stack-of-blocks { background: color-mix(in srgb, var(--surface) 72%, transparent); }
+
+.columns { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 8px; font-size: 0.8125rem; text-align: center; color: var(--soft); }
+.columns li { display: grid; grid-template-rows: 1fr auto; gap: 6px; }
+.columns [aria-current] { font-weight: 800; color: var(--ink); }
+.stack-of-blocks { display: flex; flex-direction: column-reverse; gap: 3px; min-height: 84px; padding: 4px; border-radius: 12px; background: var(--tint); }
+.stack-of-blocks i { height: 10px; border-radius: 4px; background: var(--accent); }
+.stack-of-blocks .untimed { height: 22px; border-radius: 8px; }
+.stack-of-blocks .ahead { height: 22px; border: 1.5px dashed var(--aqua-mid); border-radius: 8px; background: none; }
+.lines { margin-top: 6px; }
+.lines li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.lines li:last-child { padding-bottom: 0; }
+.lines strong { font-size: 0.9375rem; }
+.lines .hint { grid-column: 1 / -1; font-size: 0.8125rem; }
+.meter { grid-column: 1 / -1; height: 8px; margin-top: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--accent); transform-origin: left; }
+/* The month's money: four numbers, then what each part is for */
+.month-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px 16px; margin-top: 4px; }
+.month-numbers dt { font-size: 0.8125rem; color: var(--soft); }
+.month-numbers dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.month-numbers small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--soft); }
+.money-tile .unknown { font-weight: 400; color: var(--soft); }
+.month-budget { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.month-budget :is(th, td) { padding: 7px 0 7px 10px; border-top: 1px solid var(--line); vertical-align: top; text-align: right; font-weight: 400; }
+.month-budget thead th { padding-top: 0; border: 0; font-size: 0.75rem; color: var(--soft); }
+.month-budget th:first-child { padding-left: 0; text-align: left; }
+.month-budget tbody th { font-weight: 600; overflow-wrap: anywhere; }
+.month-budget td:last-child { font-weight: 600; }
+.month-budget small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--soft); }
+.month-budget .unknown { font-size: 0.75rem; white-space: nowrap; }
+.kept-apart { display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.kept-apart strong { font-variant-numeric: tabular-nums; }
+.other-money { display: grid; gap: 6px; margin-top: 14px; }
+
+/* Today's food */
+.food-column { display: contents; }
+.logged + .logged { margin-top: 10px; }
+.tile :is(.logged, .meals-today) h3 { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+.logged .figure { font-size: 1.75rem; }
+.meals-today > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.meals-today > li:first-child { border-top: 0; }
+.meals-today > li:last-child { padding-bottom: 0; }
+.meals-today > li > :not(h3) { grid-column: 2; }
+.meal-line { display: flex; align-items: center; gap: 10px; }
+.meal-line .dish-cover { width: 40px; height: 40px; border-radius: 11px; }
+.meal-line:not(.eaten) .dish-cover { opacity: 0.65; }
+.meal-line strong { display: block; font-size: 0.9375rem; line-height: 1.3; }
+.meal-line small { display: flex; align-items: center; gap: 4px; font-size: 0.8125rem; color: var(--soft); }
+.meal-line small .icon { width: 14px; height: 14px; color: var(--aqua-deep); }
+
+/* Rows of the day on a phone */
+.cue { padding: 0 9px; border-radius: 99px; background: var(--aqua-soft); }
+.meta .cue { color: var(--aqua-deep); }
+.cue.late { background: var(--accent-soft); }
+.meta .cue.late { color: var(--error); }
+
+/* What Quick Add can write down */
+.add-menu { display: grid; }
+.add-menu li + li { border-top: 1px solid var(--line); }
+.add-menu button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0; border: 0; border-radius: 12px; text-align: left; }
+.add-menu i { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 15px; background: var(--wash); color: var(--word); }
+.add-menu :is(strong, small) { display: block; line-height: 1.4; }
+.add-menu small { font-size: 0.875rem; font-weight: 400; color: var(--soft); }
+
+/* The next days */
+.week-ahead ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.week-ahead li { display: grid; gap: 6px; align-content: start; }
+.week-ahead li button { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-inner); background: var(--tint); font-size: 0.8125rem; color: var(--soft); }
+.week-ahead li button strong { font-size: 1rem; color: var(--ink); }
+.week-ahead li button[aria-current], .week-ahead li button[aria-current] strong { background: var(--accent); color: var(--on-action); }
+.mini { padding: 6px 8px 7px 12px; border-radius: 9px; background: linear-gradient(var(--mark) 0 0) 0 / 3px 100% no-repeat var(--wash); color: var(--word); font-size: 0.75rem; line-height: 1.35; }
+.mini strong, .mini span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.mini.completed { background: color-mix(in srgb, var(--mark) 42%, var(--surface)); color: var(--ink); }
+.mini.partly { background: linear-gradient(100deg, color-mix(in srgb, var(--mark) 42%, var(--surface)) 50%, var(--wash) 50%); }
+.mini:is(.skipped, .not_completed) { background: var(--surface); outline: 1px dashed var(--line-strong); outline-offset: -1px; color: var(--soft); }
+
+/* The question after Done */
+.ask {
+  position: fixed; z-index: 2; inset: auto 14px calc(var(--bar-height) + 24px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  min-height: 58px; padding: 0 7px 0 20px; border-radius: 99px; background: var(--aqua-soft); box-shadow: var(--shadow-floating); font-size: 0.9375rem;
+}
+.ask button { flex: none; border: 0; background: var(--accent); color: var(--surface); }
+
+@media (max-width: 359px) {
+  .month-budget { font-size: 0.75rem; }
+  .month-budget :is(th, td) { padding-left: 5px; }
+  .month-budget :is(small, .unknown, thead th) { font-size: 0.6875rem; }
+}
+@media (max-width: 899px) {
+  /* The days ahead move sideways, one finger wide past the edge. */
+  .week-ahead ol { grid-template-columns: repeat(7, 146px); margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 18px; scrollbar-width: none; }
+  .week-ahead li { scroll-snap-align: start; }
+}
+
+@media (min-width: 900px) {
+  .home header, .home main { max-width: 1240px; }
+  .home main { --gap: 18px; grid-auto-flow: dense; grid-template-columns: repeat(12, 1fr); }
+  .home .tile { padding: 24px; }
+  .home main > * { grid-column: span 6; }
+  .home main > .day-tile { grid-column: span 7; }
+  .home main > .money-tile { grid-column: span 7; }
+  .food-column { display: grid; gap: var(--gap); align-content: start; }
+  .home main > .food-column { grid-column: span 5; }
+  /* The week as a picture on the left, and in words on the right. */
+  .home .movement { grid-template-columns: 1fr 1fr; gap: 6px 40px; }
+  .home .movement > * { grid-column: 1; }
+  .home .movement > h2 { grid-column: 1 / -1; }
+  .home .movement > .lines { grid-column: 2; grid-row: 2 / span 3; margin-top: 0; }
+  .home .movement > .lines li:first-child { border-top: 0; }
+  .home main > .now-tile { grid-column: span 5; align-content: space-between; }
+  .in-numbers { grid-template-columns: 148px minmax(0, 300px); gap: 32px; }
+  .home main > :is(.checklist, .week-ahead, .movement, .error, .loading) { grid-column: 1 / -1; }
+  .ask { inset: auto auto 32px 288px; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beat { transition: background-size var(--land) var(--ease), background-color var(--quick); animation: beat 340ms calc(var(--order) * 28ms) var(--ease) backwards; }
+  .part { transition: stroke var(--land) var(--ease); }
+  .lands { animation: land var(--land) var(--ease) backwards; }
+  .ask { animation: rise var(--settle) var(--ease); }
+}
+@keyframes beat { from { transform: translateY(-14px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } }

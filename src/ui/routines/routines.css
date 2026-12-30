@@ -1,0 +1,164 @@
+/* Routines and the goals of the year */
+.title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.title-row h3, .routine h3, .proposal h3, .empty h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.title-row .light { flex: none; margin: -9px -14px -9px 0; font-size: 0.9375rem; }
+.routines, .proposals { display: grid; gap: var(--gap); }
+.on-track { margin-right: 8px; padding: 2px 9px; border-radius: 99px; background: var(--aqua-soft); font-size: 0.8125rem; font-weight: 700; color: var(--aqua-deep); white-space: nowrap; }
+
+/* Each routine has its own drawing. Its fills come from food.css, like the drawings of dishes. */
+.routine-art { display: block; flex: none; width: 76px; height: 76px; padding: 10px; border-radius: 20px; background: var(--accent-soft); stroke: var(--accent-deep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.routine-art:is(.movement, .food) { background: var(--aqua-soft); }
+.routine-art.work { background: color-mix(in srgb, var(--accent) 14%, white); }
+.empty .routine-art { margin-bottom: 8px; }
+
+.routine { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px 16px; align-content: start; padding: 16px 18px 10px; }
+.routine > :not(.routine-art, .routine-name) { grid-column: 1 / -1; }
+.routine-name { align-self: center; }
+.routine-name .meta { margin-top: 4px; }
+.is-paused .routine-art { filter: saturate(0.25); opacity: 0.7; }
+
+/* One mark for each session: filled is done, half is in part, dashed is skipped, a plain outline has no record. */
+.recent { display: grid; gap: 8px; }
+.history { display: flex; flex-wrap: wrap; gap: 5px; }
+.history i, .session-note i { width: 18px; height: 18px; border: 1.5px solid color-mix(in srgb, var(--mark) 45%, var(--surface)); border-radius: 6px; }
+.history .completed, .session-note.completed i { border-color: var(--mark); background: var(--mark); }
+.history .partly, .session-note.partly i { background: linear-gradient(to top, var(--mark) 50%, var(--surface) 50%); }
+.history .skipped, .session-note.skipped i { border: 1.5px dashed var(--line-strong); }
+
+.helped { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.pill { padding: 3px 11px; border-radius: 99px; background: var(--wash); color: var(--word); font-size: 0.8125rem; font-weight: 600; }
+.next-session { display: grid; gap: 2px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.next-session > p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.next-session > p strong { text-align: right; }
+.actions .do-it { background: var(--aqua); font-weight: 700; }
+.actions .do-it:not(:disabled):hover { background: var(--aqua); }
+
+/* The week as a score: a line for each routine, a note for each session, and today as the bar you are playing. */
+.score { --names: 0px; padding: 14px 16px 16px; }
+.score li { padding: 8px 0 6px; }
+.score li strong { display: block; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.staff, .score-days { display: grid; grid-template-columns: repeat(7, 1fr); margin-left: var(--names); }
+.score-days { font-size: 0.8125rem; font-weight: 600; text-align: center; color: var(--soft); }
+.score-days span { padding: 4px 0; border-radius: 10px 10px 0 0; }
+.score .is-today { background: var(--accent-soft); color: var(--accent); }
+.staff { position: relative; }
+.staff::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1.5px; background: var(--line); }
+.staff > span { position: relative; display: flex; justify-content: center; min-height: 40px; }
+.session-note { display: grid; place-items: center; width: 100%; min-height: 40px; padding: 0; border: 0; border-radius: 10px; }
+.session-note i { display: block; width: 22px; height: 22px; border-width: 2px; border-color: var(--mark); border-radius: 7px; background: var(--surface); }
+.session-note:is(.skipped, .not_completed) i { background: var(--surface); }
+.session-note.rescheduled i { width: 9px; height: 9px; border: 0; border-radius: 3px; background: var(--line-strong); }
+.score-key { --mark: var(--accent-mid); display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 0.8125rem; color: var(--soft); }
+.score-key span { display: flex; align-items: center; gap: 6px; }
+.score-key .session-note { width: auto; min-height: 0; }
+.score-key .session-note i { width: 14px; height: 14px; border-radius: 5px; }
+.score-key .rescheduled i { width: 8px; height: 8px; }
+
+.routines-now, .now-and-week { display: grid; gap: 24px; align-content: start; }
+.decide { padding: 4px 18px; }
+.decide .actions button { padding: 0 9px; }
+.decide .actions .small { padding: 0 13px; }
+.decide li { padding: 12px 0 8px; }
+.decide li + li { border-top: 1px solid var(--line); }
+.decide li > p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+
+.proposal { display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 8px 16px; padding: 16px 18px 10px; background: var(--surface); box-shadow: none; outline: 1.5px dashed color-mix(in srgb, var(--accent) 34%, white); outline-offset: -1.5px; }
+.proposal .actions { grid-column: 1 / -1; }
+
+/* The plan beside what happened */
+.reality { display: grid; gap: 14px; }
+.reality-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.reality-top .switch { grid-template-columns: repeat(2, 1fr); max-width: 220px; }
+.reality-grid { display: grid; gap: 26px; }
+.reality-grid h3 { margin: 0 0 10px; font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+.outcome { display: flex; gap: 3px; height: 16px; margin: 10px 0 12px; }
+.outcome i { flex: 1 1 0; min-width: 8px; border-radius: 5px; }
+.outcome-key li { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; line-height: 1.9; }
+.outcome-key strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.outcome-key i { width: 14px; height: 14px; border-radius: 5px; }
+.outcome-key .moved { width: 8px; height: 8px; margin: 0 3px; border-radius: 3px; background: var(--line-strong); }
+:is(.outcome, .outcome-key) .done { background: var(--accent); }
+:is(.outcome, .outcome-key) .in-part { background: linear-gradient(to top, var(--accent) 50%, var(--accent-soft) 50%); }
+:is(.outcome, .outcome-key) .to-come { background: color-mix(in srgb, var(--aqua) 55%, white); }
+:is(.outcome, .outcome-key) .no-record { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent-mid); }
+:is(.outcome, .outcome-key) :is(.not-done, .skipped, .excused, .optional) { border: 1.5px dashed var(--line-strong); }
+.durations { display: grid; gap: 12px; align-content: start; }
+.durations div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 0.9375rem; }
+.durations dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.durations i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: var(--accent-mid); transform-origin: left; }
+.durations .actual i { background: var(--aqua); }
+.trend { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.trend li { display: grid; gap: 4px; text-align: center; }
+.trend span { display: block; height: 84px; overflow: hidden; border-radius: 9px; background: var(--tint); }
+.trend i { display: block; height: 100%; border-radius: 9px; background: var(--accent-mid); transform-origin: bottom; }
+.trend li:last-child i { background: var(--aqua); }
+.trend small { font-size: 0.6875rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* Routines branch from the goal they serve. */
+.branches { position: relative; padding-left: 20px; }
+.branches li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; padding: 7px 0; }
+.branches li::before { content: ''; position: absolute; left: -14px; top: -8px; width: 14px; height: calc(50% + 8px); border: solid var(--accent-mid); border-width: 0 0 2px 2px; border-radius: 0 0 0 10px; }
+.branches li:not(:last-child)::after { content: ''; position: absolute; left: -14px; top: 0; bottom: 0; width: 2px; background: var(--accent-mid); }
+.branches .routine-art { width: 44px; height: 44px; padding: 6px; border-radius: 13px; stroke-width: 3; }
+.branches p { display: grid; gap: 1px; font-size: 0.9375rem; line-height: 1.35; }
+.branches .hint { font-size: 0.8125rem; }
+
+.stopped summary { min-height: 28px; font-weight: 600; cursor: pointer; }
+.stopped li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 12px 0 4px; }
+.stopped .routine-art { width: 44px; height: 44px; padding: 6px; border-radius: 13px; filter: saturate(0.25); }
+.stopped p { display: grid; }
+.stopped .actions { grid-column: 2; margin-left: 0; }
+.fold-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 6px; }
+.fold-fields .row > label { min-width: 0; }
+.fold-fields .row input { min-width: 0; width: 100%; }
+.days legend .link { min-height: 0; margin-left: 8px; font-size: 0.875rem; }
+
+/* A goal's cover is the most visual card of the application: solid violet, or a light tint with violet squares. */
+.cover { --cell: color-mix(in srgb, var(--on-action) 16%, transparent); --lit: var(--aqua); display: grid; gap: 14px; align-content: space-between; min-height: 168px; padding: 16px 16px 14px; border-radius: 18px; background: linear-gradient(150deg, var(--accent), var(--accent-deep)); color: var(--on-action); }
+.cover:is(.movement, .food) { --cell: color-mix(in srgb, var(--accent) 12%, transparent); --lit: var(--accent); background: var(--aqua-soft); color: var(--ink); }
+.cover.unmeasured { background: var(--accent-soft); color: var(--accent); }
+.cover .title-row .light { margin-right: -10px; color: inherit; }
+.cover .title-row .light:hover { background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; }
+.cover > .icon { width: 52px; height: 52px; stroke-width: 1.2; }
+.cover p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.875rem; }
+.cover p strong { font-size: 1.0625rem; letter-spacing: -0.02em; }
+.cover :focus-visible { outline-color: currentColor; }
+.squares { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; max-width: 320px; }
+.squares i { aspect-ratio: 1; border-radius: 28%; background: var(--cell); }
+.squares .on { background: var(--lit); }
+
+.chips.plain label { text-transform: none; }
+
+@media (min-width: 900px) {
+  .routines, .proposals { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .now-and-week { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .score { --names: 168px; padding: 20px 22px; }
+  .score li { display: grid; grid-template-columns: var(--names) 1fr; align-items: center; padding: 0; }
+  .score li strong { padding-right: 14px; }
+  .score .staff { margin: 0; }
+  .staff > span { min-height: 48px; }
+  .session-note { min-height: 48px; }
+  .reality-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .reality-top { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .squares i, .history i, .session-note i { transition: background-color var(--land) var(--ease); }
+  .durations i, .trend i { transition: transform var(--land) var(--ease); }
+  .session-note.completed i { animation: land var(--land) var(--ease); }
+}
+
+/* What each routine asks for this week. One quiet line each, so the whole week fits in a glance. */
+.asked-week { display: grid; gap: 12px; margin-top: 18px; }
+.asked-week h3 { margin: 4px 4px 0; font-size: 1rem; }
+.asked { padding: 4px 20px; }
+.asked li + li { border-top: 1px solid var(--line); }
+.asked button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 14px; align-items: baseline; width: 100%; min-height: 58px; padding: 10px 0; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; white-space: normal; }
+.asked .meta { grid-column: 1 / -1; }
+.asked-count { display: flex; align-items: center; gap: 10px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.asked-marks { display: flex; gap: 4px; }
+.asked-marks i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.asked-marks .on { background: var(--accent); box-shadow: none; }
+@media (min-width: 900px) {
+  .asked { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .asked li:nth-child(2) { border-top: 0; }
+}

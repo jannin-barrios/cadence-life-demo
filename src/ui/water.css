@@ -1,0 +1,30 @@
+/* Today's water: one slim card. The number first, then one big button for each usual size. */
+.tile.water { --word: var(--aqua-deep); gap: 10px; background: var(--aqua-soft); box-shadow: none; }
+.tile.water h2 { display: flex; justify-content: flex-start; align-items: center; gap: 8px; }
+.water-now { display: flex; align-items: baseline; gap: 7px; }
+.water-now .figure { font-size: 1.75rem; }
+.water-now > span { font-weight: 600; color: var(--soft); }
+.water-now small { display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: 0.875rem; color: var(--soft); }
+.water-now small .icon { width: 16px; height: 16px; }
+.water.reached .water-now small { font-weight: 700; color: var(--aqua-deep); }
+.water-level { height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--surface) 78%, transparent); }
+.water-level i { display: block; height: 100%; border-radius: 5px; background: var(--aqua-mid); transform-origin: left; }
+.water-adds { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+.water-add { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 0 12px; border: 0; border-radius: 99px; background: var(--surface); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); touch-action: manipulation; }
+.water-add .icon { width: 18px; height: 18px; color: var(--aqua-deep); }
+.water-adds .light { min-height: 52px; color: var(--aqua-deep); }
+@media (min-width: 900px) {
+  .home main > .water { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 32px; padding-block: 18px; }
+  .tile.water > h2 { grid-column: 1; grid-row: 1; }
+  .water-now { grid-column: 1; grid-row: 2; min-width: 250px; }
+  .water-now small { margin-left: 14px; }
+  .water-level { grid-column: 2; grid-row: 1 / span 2; }
+  .water-adds { grid-column: 3; grid-row: 1 / span 2; }
+  .water > :is(.hint, .error) { grid-column: 1 / -1; }
+  .water-add, .water-adds .light { min-height: 46px; padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .water-level i { transition: transform var(--land) var(--ease); }
+  .water-add { transition: transform var(--quick) var(--ease), background-color var(--quick); }
+  .water-add:active { transform: scale(0.96); background: var(--aqua); }
+}

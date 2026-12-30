@@ -1,0 +1,72 @@
+/* What a change does, the usual week, and the free time of a day. */
+.stack[hidden] { display: none; }
+.changes { display: grid; gap: 10px; }
+.changes h3, .stack > h3 { font-size: 1rem; }
+.decision { display: grid; gap: 10px; padding: 14px; border-radius: var(--radius-inner); background: var(--accent-soft); }
+.decision + .decision { margin-top: 8px; }
+.decision > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.decision > p .hint { flex-basis: 100%; }
+.decision .chips label { background: var(--surface); }
+.decision .chips label:has(:checked) { background: var(--accent); }
+.decision .chips label:has(:disabled) { opacity: 0.45; }
+.decision .slots { padding-top: 2px; }
+.firm { padding: 1px 9px; border-radius: 99px; background: var(--surface); font-size: 0.8125rem; font-weight: 600; color: var(--accent); }
+.facts-list { display: grid; gap: 6px; font-size: 0.9375rem; color: var(--soft); }
+.facts-list strong { margin-right: 6px; color: var(--ink); }
+
+.usual-week { display: grid; gap: 8px; }
+.usual-week label { display: grid; grid-template-columns: 1fr minmax(140px, 1.2fr); align-items: center; gap: 12px; }
+
+.day-notice { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 8px 10px 16px; border-radius: var(--radius-inner); background: var(--surface); box-shadow: var(--shadow-card); font-size: 0.9375rem; }
+.day-notice p { display: grid; gap: 2px; min-width: 0; }
+.day-notice .light { flex: none; }
+.day-notice.unknown { background: var(--surface); box-shadow: none; border: 1.5px dashed var(--line-strong); }
+.gaps { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* The hours of the day in the week: work is a calm block, travel and breaks are stripes. */
+.hours-block { position: absolute; top: calc(var(--from) * var(--hour) + 10px); left: 0; right: 0; height: calc(var(--length) * var(--hour)); background: color-mix(in srgb, var(--accent) 7%, transparent); pointer-events: none; overflow: hidden; }
+.hours-block:is(.travel, .break) { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, transparent) 0 2px, transparent 2px 7px); }
+.hours-block small { position: absolute; right: 6px; bottom: 3px; font-size: 0.6875rem; font-weight: 600; color: var(--soft); }
+.day-name-in-week .kind { font-size: 0.6875rem; font-weight: 600; line-height: 1.2; color: var(--soft); }
+.day-name-in-week .kind::first-letter { text-transform: capitalize; }
+.day-name-in-week .kind.unknown { text-decoration: underline dashed 1px; text-underline-offset: 3px; }
+.meta .in-the-way { font-weight: 600; color: var(--accent); }
+.day-name-in-week .kind { flex-basis: 100%; text-align: center; }
+.event.in-conflict { outline: 1.5px dashed var(--accent); outline-offset: -2px; }
+
+
+.sheet-actions a.button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+
+/* Suggested times, and sessions without a place. */
+.card.suggested > time { font-weight: 500; color: var(--soft); text-decoration: underline dashed 1px; text-underline-offset: 4px; }
+.meta .suggested-mark { padding: 0 9px; border: 1px dashed currentColor; border-radius: 99px; font-size: 0.8125rem; color: var(--accent); }
+.no-time { margin-top: 4px; }
+.to-decide { display: grid; gap: 8px; }
+.to-decide ul { display: grid; gap: 8px; }
+.to-decide .decision { align-content: start; }
+.to-decide .decision + .decision { margin-top: 0; }
+.now-tile .decision { background: var(--surface); }
+.suggestions { padding: 12px 16px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-inner); background: var(--surface); }
+:is(.suggestions, .without-time) summary { min-height: 28px; font-weight: 600; cursor: pointer; }
+.suggestions li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.suggestions ul { margin-top: 8px; }
+.suggestions li p, .without-time li p { display: grid; min-width: 0; }
+.suggestions > .small { margin-top: 8px; padding: 0 16px; border: 0; background: var(--tint); }
+.without-time { margin-bottom: 14px; }
+.without-time ul { margin-top: 8px; }
+.without-time li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.without-time li .light { flex: none; }
+.answer { flex-wrap: nowrap; white-space: nowrap; }
+.what .answer { margin-right: -46px; } /* under the check box there is room for the three answers */
+.to-decide .small { background: var(--surface); }
+.now-tile .to-decide .small { background: var(--tint); }
+.mini.suggested { border: 1.5px dashed var(--mark); background: var(--surface); }
+.place { display: grid; grid-template-columns: minmax(0, 1fr) 136px auto; align-items: end; gap: 8px; }
+.place input { min-width: 0; width: 100%; }
+.place .light { min-height: 48px; padding: 0 8px; }
+@media (max-width: 599px) { .place { grid-template-columns: minmax(0, 1fr) 136px; } .place .light { grid-column: 1 / -1; justify-self: start; min-height: 40px; margin-left: -8px; } }
+.day-part { display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.day-part .light { justify-self: start; min-height: 40px; margin-left: -8px; padding: 0 8px; }
+.day-name-in-week .day-label { flex-basis: 100%; text-align: center; font-size: 0.75rem; font-weight: 700; line-height: 1.2; color: var(--accent); overflow-wrap: anywhere; }
+.hours-block.away { background: color-mix(in srgb, var(--aqua) 12%, transparent); }
+@media (min-width: 900px) { main.wide .to-decide ul { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); } }

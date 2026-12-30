@@ -1,0 +1,107 @@
+/* The dancer. Nini's colours only: violet leggings, an aqua top, and quiet violet skin. */
+.exercise-figure { margin: 0; }
+.exercise-figure svg { display: block; width: 100%; height: auto; }
+.exercise-figure figcaption { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; font-size: 0.75rem; font-weight: 600; line-height: 1.3; text-align: center; color: var(--soft); }
+.dancer path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dancer .leg { stroke: var(--accent); stroke-width: 9; }
+.dancer .body { stroke: var(--aqua); stroke-width: 14; }
+.dancer :is(.arm, .neck, .foot) { stroke: color-mix(in srgb, var(--nini-violet) 34%, white); stroke-width: 6.5; }
+.dancer .foot { stroke-width: 5.5; }
+.dancer .head { fill: color-mix(in srgb, var(--nini-violet) 34%, white); }
+.dancer .bun { fill: var(--nini-violet-deep); }
+.dancer .far, .dancer .far .foot { stroke: color-mix(in srgb, var(--nini-violet) 20%, white); }
+.dancer .far .leg { stroke: var(--accent-mid); }
+.exercise-figure :is(.floor, .prop) { fill: none; stroke: var(--line-strong); stroke-width: 2.5; stroke-linecap: round; }
+.exercise-figure .mat { stroke: color-mix(in srgb, var(--nini-aqua) 45%, white); stroke-width: 7; stroke-linecap: round; }
+.exercise-figure .arrow { fill: none; stroke: var(--aqua-mid); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-figure .mark { fill: var(--aqua-mid); }
+.exercise-figure .sight { stroke: var(--aqua-mid); stroke-width: 2; stroke-dasharray: 3 4; }
+
+/* A workout, inside the sheet of its activity. */
+.workout { gap: 14px; }
+.workout .lead { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.workout-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px; padding: 14px 16px; border-radius: var(--radius-inner); background: var(--aqua-soft); }
+.workout-facts dt { font-size: 0.75rem; color: var(--aqua-deep); }
+.workout-facts dd { font-weight: 700; line-height: 1.3; }
+.talk { color: var(--soft); }
+.caution { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius-inner); background: var(--accent-soft); font-size: 0.9375rem; }
+.caution .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--accent); }
+.workout h3, .running-plan h3, .paces h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; font-size: 1rem; letter-spacing: -0.01em; }
+.workout h3 span, .running-plan h3 small { font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+.run-line { display: flex; gap: 2px; height: 34px; }
+.run-line span { display: flex; flex-basis: 0; gap: 1px; }
+.run-line i { flex-basis: 0; align-self: end; border-radius: 4px; }
+.run-line .run, .run-key .run { height: 100%; background: var(--accent); }
+.run-line .walk, .run-key .walk { height: 42%; background: var(--aqua); }
+.run-key { display: flex; align-items: center; gap: 6px; }
+.run-key i { width: 12px; border-radius: 3px; }
+.run-key .run, .run-key .walk { height: 12px; }
+.run-key .walk { margin-left: 10px; }
+.run-parts { display: grid; }
+.run-parts li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; }
+.run-parts li + li, .exercise + .exercise { border-top: 1px solid var(--line); }
+.run-parts figcaption, .exercise-top figcaption, .library figcaption, .next-workout figcaption { display: none; }
+.run-parts p { font-size: 0.9375rem; color: var(--soft); }
+.run-parts strong { color: var(--ink); }
+.pace-target { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--radius-inner); background: var(--accent-soft); }
+.pace-target strong { font-size: 1.25rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.exercises { display: grid; }
+.exercise { display: grid; grid-template-columns: minmax(0, 1fr) 46px; }
+.exercise-top { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border: 0; border-radius: 12px; text-align: left; font-weight: 500; }
+.exercise-name { display: grid; line-height: 1.35; }
+.exercise-name > span { font-size: 0.9375rem; }
+.exercise .check { align-self: center; padding: 0; place-items: center end; }
+.is-done .check i { border-color: transparent; background: var(--aqua); color: var(--ink); }
+.is-done .exercise-name strong { color: var(--soft); }
+.exercise-more { grid-column: 1 / -1; display: grid; gap: 12px; padding: 0 0 18px; font-size: 0.9375rem; }
+.how { display: grid; gap: 6px; padding-left: 1.3em; list-style: decimal; }
+.how li::marker { font-weight: 700; color: var(--accent); }
+.choices, .exercise-more .actions { gap: 8px; }
+.running { background: var(--aqua) !important; color: var(--ink); font-variant-numeric: tabular-nums; }
+.finish { min-height: 52px; }
+.compared { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.compared :is(th, td) { padding: 8px 8px 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compared thead :is(th, td) { border: 0; font-size: 0.8125rem; color: var(--soft); }
+.compared tbody th { font-weight: 500; color: var(--soft); }
+.compared td:last-child { font-weight: 600; }
+.compared .hint { font-weight: 400; }
+.to-workout { display: inline-flex; align-items: center; gap: 6px; }
+.to-workout .icon { width: 18px; height: 18px; }
+
+/* The Movement screen. */
+.movement-halves, .movement-halves > div { display: grid; gap: inherit; }
+.next-workout { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--aqua-soft); box-shadow: none; }
+.next-workout .when { font-weight: 600; color: var(--aqua-deep); }
+.next-workout .primary { margin-top: 12px; }
+.next-workout h2 { font-size: 1.375rem; }
+.week-moves .card { padding: 6px 0 12px; }
+.running-plan, .paces { display: grid; gap: 16px; }
+.ladder { display: grid; gap: 4px; }
+.rungs { display: flex; gap: 4px; margin: 6px 0 2px; }
+.rungs i { flex: 1; height: 8px; border-radius: 3px; background: var(--tint); }
+.rungs .past { background: var(--accent-mid); }
+.rungs .now { background: var(--accent); }
+.pace { border-top: 1px solid var(--line); padding-top: 12px; }
+.pace summary { display: flex; justify-content: space-between; gap: 12px; min-height: 32px; cursor: pointer; list-style: none; font-variant-numeric: tabular-nums; }
+.pace summary::-webkit-details-marker { display: none; }
+.races button { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; gap: 0 12px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; text-align: left; }
+.races .hint { grid-column: 1 / -1; font-weight: 400; }
+.races:empty { display: none; }
+.results { display: grid; gap: 16px; }
+.results dt { font-size: 0.875rem; color: var(--soft); }
+.results dd:not(.hint) { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; }
+.library { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.library button { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 12px; border-radius: 18px; text-align: left; line-height: 1.3; }
+.library svg { height: 84px; margin-bottom: 6px; }
+.library .hint { font-weight: 500; font-size: 0.8125rem; }
+.exercise-page svg { max-height: 240px; }
+@media (min-width: 900px) {
+  .movement-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .next-workout { grid-template-columns: 200px minmax(0, 1fr); }
+}
+
+/* What this session adds, and what comes before the next step */
+.step-note { padding: 12px 14px; border-radius: 14px; background: var(--tint); }
+.step-note strong { display: block; }
+.criteria { display: grid; gap: 8px; margin: 0; padding-left: 18px; list-style: disc; }
+.exercise-name .form-today { font-size: 0.88em; }

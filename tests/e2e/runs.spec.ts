@@ -1,0 +1,141 @@
+import { expect, test, type Page } from '@playwright/test'
+import { expand, screen } from './screen'
+
+/** A Saturday at noon, with an invented plan for a half marathon. */
+const HALF = 'a0000000-0000-4000-8000-000000000001'
+const LONG_RUN = {
+  id: '20000000-0000-4000-8000-000000000000', title: 'Long run', category: 'movement', note: '', weekdays: [6], everyWeeks: 1, everyDays: null, monthWeek: null, start: '09:00', latest: null, minutes: 60, startsOn: '2027-01-01', endsOn: null,
+  modes: ['work', 'school', 'vacation'], annualGoalIds: [HALF], goalId: null, priority: 'normal', remindMinutes: null, placeId: null, tracking: 'simple', variants: {}, commitment: 'flexible', exercise: 'running', workout: { template: 'long-run', pacesFrom: null }, proposed: false, pauses: [], archivedOn: null, seriesId: null, byWeek: false, steps: [],
+}
+const step = (n: number, km: number, history: object[] = []) => ({ id: `b000000${n}-0000-4000-8000-000000000001`, title: `Run ${km} km`, doneOn: history.length > 0 ? '2027-02-06' : null, targetOn: null, isOfficial: false, note: '', group: '', rule: { kind: 'distance', exercise: 'running', km }, byItself: true, history, via: [], course: null })
+const MARKED = [{ at: '2027-02-06T12:00:00Z', what: 'reached', on: '2027-02-06', by: 'cadence', why: 'Long run: 10.2 km.' }]
+async function open(page: Page, ten: object[] = []) {
+  await page.clock.install({ time: new Date('2027-02-20T11:00:00Z') })
+  await page.addInitScript(([routine, goal]) => {
+    if (sessionStorage.getItem('ready')) return
+    sessionStorage.setItem('ready', 'yes')
+    for (const [name, value] of Object.entries({ routines: [routine], activities: [], goals: [], annualGoals: [goal] })) localStorage.setItem(`life-os-demo:${name}:v1`, JSON.stringify(value))
+  }, [LONG_RUN, { id: HALF, title: 'Half marathon', category: 'movement', note: '', year: 2027, measure: 'milestones', target: null, achievedOn: null, images: [], position: 0, milestones: [step(1, 5), step(2, 10, ten)] }])
+  await page.goto('/')
+}
+const read = (page: Page, name: string) => page.evaluate((n) => JSON.parse(localStorage.getItem(`life-os-demo:${n}:v1`)!), name)
+const runs = async (page: Page) => ((await read(page, 'activities')) as { title: string; status: string; plannedDate: string; completedOn: string; actualMinutes: number | null; log: object }[]).filter((a) => a.status === 'completed').map(({ title, plannedDate, completedOn, actualMinutes, log }) => ({ title, plannedDate, completedOn, actualMinutes, log }))
+const reached = async (page: Page) => ((await read(page, 'annualGoals')) as { milestones: { title: string; doneOn: string | null }[] }[])[0]!.milestones.filter((m) => m.doneOn).map((m) => m.title)
+const dialog = (page: Page) => page.getByRole('dialog').last()
+const save = (page: Page) => dialog(page).getByRole('button', { name: 'Save', exact: true }).click()
+const inWeek = (page: Page, title: string) => page.locator('.week-moves').getByRole('button', { name: title })
+const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+
+test('an unplanned run says how far it was, shows its pace, reaches its milestone and moves to its real day', async ({ page }) => {
+  await open(page)
+  await screen(page, 'Movement')
+  await page.getByRole('button', { name: 'Add a session' }).click()
+  await dialog(page).getByText('It happened').click()
+  await expect(dialog(page).getByLabel('Distance, km')).toHaveCount(0)
+  await dialog(page).getByLabel('What', { exact: true }).fill('Park jog')
+  await dialog(page).getByLabel('Kind of exercise').selectOption('running')
+  await dialog(page).getByLabel('Minutes it took').fill('39')
+  await dialog(page).getByLabel('Distance, km').fill('5.2')
+  expect(await fits(page)).toBe(true)
+  await save(page)
+  await expect(page.getByText('Milestone reached: Run 5 km')).toBeVisible()
+  await inWeek(page, 'Park jog').click()
+  await expect(dialog(page)).toContainText('5.2 km, 7:30 per km')
+  await dialog(page).getByRole('button', { name: 'How it went' }).click()
+  await expect(dialog(page).getByLabel('Distance, km')).toHaveValue('5.2')
+  await dialog(page).getByLabel('Distance, km').fill('5.4')
+  await save(page)
+  await expect.poll(() => runs(page)).toEqual([{ title: 'Park jog', plannedDate: '2027-02-20', completedOn: '2027-02-20', actualMinutes: 39, log: { distance: 5.4 } }])
+  await inWeek(page, 'Park jog').click()
+  await dialog(page).getByRole('button', { name: 'Edit', exact: true }).click()
+  await dialog(page).getByLabel('Date').fill('2027-02-18')
+  await save(page)
+  await expect.poll(() => runs(page)).toEqual([{ title: 'Park jog', plannedDate: '2027-02-18', completedOn: '2027-02-18', actualMinutes: 39, log: { distance: 5.4 } }])
+})
+
+test('52 for 5.2 marks nothing: an impossible pace is refused, and a very long run is asked once', async ({ page }) => {
+  await open(page)
+  await screen(page, 'Movement')
+  await inWeek(page, 'Long run').click()
+  await dialog(page).getByRole('button', { name: 'Finish and write it down' }).click()
+  await dialog(page).getByLabel('Distance, km').fill('52')
+  await dialog(page).getByLabel('Minutes it took').fill('40')
+  await save(page)
+  await expect(dialog(page).getByRole('alert')).toContainText('a pace that is not possible')
+  await dialog(page).getByLabel('Minutes it took').fill('')
+  await save(page)
+  await expect(dialog(page).getByRole('alert')).toContainText('52 km is much longer than your other runs')
+  expect([await runs(page), await reached(page)]).toEqual([[], []])
+  await dialog(page).getByLabel('Distance, km').fill('12')
+  await save(page)
+  await expect(dialog(page).getByRole('alert')).toContainText('12 km is much longer') // another number is another question
+  await save(page)
+  await expect.poll(() => reached(page)).toEqual(['Run 5 km', 'Run 10 km'])
+})
+
+test('Undo asks before it erases what you wrote, and not when there is nothing', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Done: Long run' }).click()
+  await page.getByRole('button', { name: 'Close this message' }).click()
+  await screen(page, 'Today')
+  const row = page.getByRole('listitem', { name: 'Long run' }).first()
+  await row.getByRole('button', { name: 'Add details' }).click()
+  await dialog(page).getByLabel('Distance, km').fill('6.4')
+  await dialog(page).getByLabel('Minutes it took').fill('48')
+  await save(page)
+  await expect(row).toContainText('6.4 km, 7:30 per km')
+  await expand(row)
+  await row.getByRole('button', { name: 'Undo' }).click()
+  await expect(row.getByRole('button', { name: 'Erase what you wrote?' })).toBeVisible()
+  expect(await runs(page)).toMatchObject([{ log: { distance: 6.4 } }])
+  await row.getByRole('button', { name: 'Erase what you wrote?' }).click()
+  await expect.poll(() => runs(page)).toEqual([])
+  await row.getByRole('button', { name: 'Done', exact: true }).click()
+  await expect.poll(async () => (await runs(page)).length).toBe(1)
+  await expand(row)
+  await row.getByRole('button', { name: 'Undo' }).click()
+  await expect.poll(() => runs(page)).toEqual([])
+})
+
+test('the same race is asked about before it is there twice', async ({ page }) => {
+  await open(page)
+  await screen(page, 'Movement')
+  const add = async () => {
+    await page.getByRole('button', { name: 'Add a result' }).click()
+    await dialog(page).getByLabel('Race', { exact: true }).fill('City 10K')
+    await dialog(page).getByLabel('Date').fill('2027-02-14')
+    await dialog(page).getByLabel('Finish time').fill('58:30')
+    await save(page)
+  }
+  await add()
+  await expect(page.locator('.races li')).toHaveCount(1)
+  await add()
+  await expect(dialog(page).getByRole('alert')).toContainText('You already have City 10K on that day')
+  await dialog(page).getByRole('button', { name: 'Cancel' }).click()
+  await page.locator('.races button').click()
+  await dialog(page).getByLabel('Finish time').fill('57:00')
+  await save(page)
+  await expect(page.locator('.races')).toContainText('57:00')
+  await expect(page.locator('.races li')).toHaveCount(1)
+})
+
+test('a milestone whose record changed is easy to read, and can be proved again after you open it', async ({ page }) => {
+  await open(page, MARKED)
+  await screen(page, 'Goals')
+  await page.getByRole('button', { name: /Half marathon/ }).first().click()
+  const panel = page.locator('.goal-panel')
+  const [five, ten] = ['Run 5 km', 'Run 10 km'].map((name) => panel.getByRole('listitem', { name }))
+  await expect(ten!).toContainText('What proved it has changed')
+  expect((await ten!.boundingBox())!.width).toBe((await five!.boundingBox())!.width)
+  await ten!.getByRole('button').click()
+  await dialog(page).getByRole('button', { name: 'Not reached' }).click()
+  await dialog(page).getByRole('button', { name: 'Open it again?' }).click()
+  await expect(ten!).toContainText('Automatic')
+  await panel.getByRole('button', { name: 'Close' }).click()
+  await screen(page, 'Movement')
+  await inWeek(page, 'Long run').click()
+  await dialog(page).getByRole('button', { name: 'Finish and write it down' }).click()
+  await dialog(page).getByLabel('Distance, km').fill('10')
+  await save(page)
+  await expect.poll(() => reached(page)).toEqual(['Run 5 km', 'Run 10 km'])
+})

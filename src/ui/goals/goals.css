@@ -1,0 +1,143 @@
+/* The year at a glance. Each goal is one tile: its picture, and its words on a solid colour. */
+.board-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 18px; }
+.goals-screen .board-year { margin: 0; font-size: clamp(2.75rem, 7vw, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.06em; color: var(--accent); }
+.switch.shape { grid-template-columns: 1fr 1fr; width: 188px; margin-left: auto; }
+.board-years { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
+.board-years select { width: auto; }
+
+.goal-board { --word: var(--accent); --on-word: var(--on-action); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 40px; }
+.goal-board li { min-width: 0; }
+.goal-board li:nth-child(3n + 2) { --word: var(--aqua); --on-word: var(--ink); }
+.goal-board li:nth-child(3n) { --word: var(--accent-deep); --on-word: var(--on-action); }
+.goal-tile { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--word); color: var(--on-word); text-align: left; font-weight: 500; white-space: normal; }
+.goal-board .goal-tile:hover:not(:disabled) { background: var(--word); color: var(--on-word); }
+.goal-tile:focus-visible { outline-offset: 3px; }
+.tile-picture { position: relative; display: block; min-height: 0; overflow: hidden; background: var(--accent-soft); }
+.tile-picture .tile-image { display: block; height: 100%; }
+.tile-image { overflow: hidden; background: var(--accent-soft); }
+.tile-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile-picture .routine-art { width: 100%; height: 100%; padding: 8%; border-radius: 0; stroke-width: 1.6; }
+.tile-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 10px 12px 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; overflow-wrap: break-word; }
+.tile-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 12px 11px; font-size: 0.8125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.tile-line.waiting { font-weight: 700; }
+.stamp { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 28%; background: var(--aqua); color: var(--ink); }
+.stamp .icon { width: 18px; height: 18px; stroke-width: 2.6; }
+.goal-board.board li { height: 236px; }
+.goal-board.board .leads { grid-column: span 2; }
+
+/* A bingo card: every square the same, and the ones you have get their stamp. */
+.goal-board.bingo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bingo li { aspect-ratio: 0.74; }
+.bingo .tile-name { -webkit-line-clamp: 4; margin: 8px 8px 0; font-size: 0.8125rem; letter-spacing: -0.02em; }
+.bingo .tile-line { -webkit-line-clamp: 3; margin: 3px 8px 8px; font-size: 0.6875rem; }
+
+/* One goal. On a phone it covers nearly all of the screen. On a computer it opens beside the board. */
+.goal-panel { height: 94dvh; max-height: 94dvh; }
+.goal-page { position: relative; display: grid; align-content: start; gap: 22px; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
+.goal-page > .close { position: sticky; z-index: 2; top: 14px; align-self: start; justify-self: end; margin: 14px 0 -80px; }
+.goal-page > .collage { margin: 0 calc(-1 * var(--gutter)); }
+.goal-page .collage-row > * { border-radius: 0; }
+.collage { display: grid; gap: 4px; align-content: start; }
+.collage-row { display: flex; gap: 4px; }
+.collage-row > * { flex-basis: 0; border-radius: 6px; }
+.goal-title { display: grid; gap: 8px; }
+.goal-page > .close + .goal-title { padding: 40px 56px 0 0; }
+.goal-title h2 { margin: 0; padding: 0; font-size: clamp(1.75rem, 6vw, 2.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }
+.goal-when { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 0.9375rem; color: var(--soft); }
+.goal-when span { font-weight: 600; color: var(--accent); }
+.goal-page h3 { margin: 0 0 6px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; }
+.goal-page h4 { margin: 0 0 8px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); }
+.goal-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 12px 14px 12px 16px; border-radius: var(--radius-inner); background: var(--accent-soft); font-size: 0.9375rem; }
+.goal-next p { flex: 1 1 200px; }
+.goal-next .small { border: 0; background: var(--surface); color: var(--accent); }
+.goal-week { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 0.9375rem; }
+
+/* Milestones. The next one is only a little stronger than the rest. */
+.steps { display: grid; margin: 0 -8px; }
+.step button { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; width: 100%; min-height: 48px; padding: 9px 8px; border: 0; border-radius: var(--radius-inner); background: none; text-align: left; font-weight: 500; white-space: normal; }
+.step i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 28%; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.step i .icon { width: 14px; height: 14px; stroke-width: 3; }
+.step.reached i { background: var(--aqua); box-shadow: none; color: var(--ink); }
+.step.is-next i { box-shadow: inset 0 0 0 2px var(--accent); }
+.step:is(.ready, .unproven) i { background: var(--aqua-soft); box-shadow: inset 0 0 0 2px var(--aqua-mid); }
+.step button > span { display: grid; gap: 1px; line-height: 1.35; }
+.step-name { font-size: 0.9875rem; color: var(--ink); overflow-wrap: anywhere; }
+.step.reached .step-name { color: var(--soft); }
+.step.is-next .step-name { font-weight: 700; }
+.step em { margin-left: 8px; font-style: normal; font-size: 0.8125rem; font-weight: 600; color: var(--accent); }
+.step small { font-size: 0.8125rem; font-weight: 400; color: var(--soft); }
+.step-meter { height: 4px; margin: 4px 0 2px; border-radius: 4px; background: linear-gradient(var(--accent) 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat var(--line); }
+.step:is(.ready, .unproven) small:not(.step-mode) { font-weight: 600; color: var(--aqua-deep); }
+.goal-group + .goal-group { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.goal-pocket { display: grid; gap: 8px; margin-bottom: 4px; }
+
+.road, .weeks { display: grid; gap: 10px; margin: 0; }
+.goal-page figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 0.875rem; color: var(--soft); }
+.goal-page figcaption strong { font-size: 1.375rem; letter-spacing: -0.03em; color: var(--ink); }
+.road { padding-right: 14px; }
+.road-line { position: relative; height: 10px; margin-bottom: 26px; border-radius: 5px; background: linear-gradient(var(--aqua), var(--aqua)) no-repeat var(--tint); }
+.road-line span { position: absolute; top: 16px; transform: translateX(-50%); font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--soft); }
+.road-line span::before { content: ''; position: absolute; left: 50%; top: -16px; width: 2px; height: 10px; margin-left: -1px; background: var(--line-strong); }
+.road-line .passed { font-weight: 700; color: var(--ink); }
+.weeks > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.weeks i { width: 20px; height: 20px; border-radius: 28%; background: var(--tint); }
+.weeks .on { background: var(--accent); }
+.weeks .now { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--aqua); }
+.goal-recent { margin-top: 10px; border-top: 1px solid var(--line); }
+.goal-recent li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; font-size: 0.9375rem; }
+.goal-recent li + li { border-top: 1px solid var(--line); }
+.goal-recent small { display: block; font-size: 0.8125rem; color: var(--soft); }
+.goal-recent li > :last-child { flex: none; font-size: 0.8125rem; color: var(--soft); }
+.goal-actions { padding-top: 8px; border-top: 1px solid var(--line); }
+
+.how-checked { display: grid; gap: 6px; justify-items: start; font-size: 0.9375rem; }
+.how-checked strong { display: block; }
+.target-date { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 12px; }
+.target-date label { flex: 1 1 180px; }
+.target-date .hint { flex-basis: 100%; }
+.history-title { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 600; }
+.milestone-history { display: grid; gap: 10px; padding-left: 14px; border-left: 2px solid var(--line); font-size: 0.875rem; line-height: 1.4; }
+.milestone-history :is(strong, span, small) { display: block; overflow-wrap: anywhere; }
+.milestone-history small { color: var(--soft); }
+
+.arrange { display: grid; gap: 18px; }
+.arrange li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+.arrange li > div { display: contents; }
+.arrange :is(img, .arrange-empty) { width: 92px; height: 112px; object-fit: cover; border-radius: 6px; background: var(--accent-soft); }
+.arrange .actions { grid-column: 1 / -1; }
+.arrange .actions > * { padding: 0 10px; }
+.replace { display: flex; color: var(--ink); align-items: center; min-height: 44px; border-radius: var(--radius-control); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.replace:has(:focus-visible) { outline: 2px solid var(--accent); }
+
+@media (min-width: 900px) {
+  .goal-board.board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .goal-board.board li { grid-column: span var(--span); height: 296px; }
+  .goal-board.bingo { max-width: 760px; gap: 10px; }
+  .bingo li { aspect-ratio: 1; }
+  .board .tile-name { margin: 14px 16px 0; font-size: 1.25rem; }
+  .board .tile-line { margin: 5px 16px 14px; font-size: 0.875rem; }
+  .bingo .tile-name { margin: 12px 14px 0; font-size: 1rem; }
+  .bingo .tile-line { margin: 4px 14px 12px; font-size: 0.8125rem; }
+  .goal-panel { width: 540px; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 28px 0 0 28px; --gutter: 32px; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .goal-panel[open] { animation-name: panel-in; }
+  .goal-panel[data-leaving] { animation-name: panel-out; }
+}
+@keyframes panel-in { from { transform: translateX(100%); } }
+@keyframes panel-out { to { transform: translateX(100%); } }
+
+/* A course: when it begins stands where a milestone has its mark. */
+.courses .step button { grid-template-columns: 42px minmax(0, 1fr); }
+.course-month { padding-top: 1px; font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+.step.active .course-month { color: var(--accent); }
+.course-note { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius-inner); background: var(--tint); font-size: 0.9375rem; }
+.course-note p:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.course-note a { color: var(--accent); overflow-wrap: anywhere; }
+.works-towards { display: grid; gap: 4px; }
+.works-towards li { font-weight: 600; }
+.works-towards li .hint { font-weight: 400; }
+.course-units { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.course-units li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.course-units a { color: var(--accent); overflow-wrap: anywhere; }
+.course-unit { display: grid; gap: 10px; padding: 14px; border-radius: var(--radius-inner); background: var(--tint); }

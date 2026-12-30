@@ -1,0 +1,50 @@
+/* What the money of a month is for. One bar for each category: solid is gone, striped is promised, empty is left. */
+.money-views { grid-column: 1 / -1; display: grid; width: 100%; margin-top: 14px; grid-template-columns: 1fr 1fr; max-width: 340px; padding: 4px; border-radius: 999px; background: var(--tint); }
+.money-views button { min-height: 40px; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--soft); }
+.money-views [aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(20 0 40 / 0.14); }
+.budget { display: grid; gap: 16px; }
+.budget > h2 { margin: 0; }
+.spendable { background: var(--accent-soft); box-shadow: none; }
+.spendable .what { font-weight: 600; }
+.spendable .figure { font-size: 2.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.spendable dl { display: grid; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); }
+.spendable dl > div { display: flex; justify-content: space-between; gap: 16px; }
+.spendable dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.spendable dd small { font-weight: 400; color: var(--soft); }
+.spendable .planned { padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent); color: var(--soft); }
+.spendable .planned dd { font-weight: 500; }
+.spendable dl + .hint { margin-top: 6px; }
+.purpose { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-inner); background: var(--aqua-soft); }
+.purpose strong { font-variant-numeric: tabular-nums; }
+.purpose .small { flex: none; background: var(--surface); }
+.purpose.is-over { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.copy { justify-self: start; }
+.budget > .categories-title { margin-top: 8px; }
+.envelopes { padding: 4px 18px; }
+.envelopes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.envelopes li + li { border-top: 1px solid var(--line); }
+.envelope { display: grid; gap: 7px; grid-column: 1; padding: 14px 0; border: 0; border-radius: 0; text-align: left; font-weight: 400; }
+.envelopes li > .envelope:only-child { grid-column: 1 / -1; }
+.envelope-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.envelope .left { flex: none; font-variant-numeric: tabular-nums; }
+.envelope .hint { font-variant-numeric: tabular-nums; }
+.bar { display: flex; height: 10px; overflow: hidden; border-radius: 5px; background: var(--aqua); }
+.bar .gone { background: var(--accent); }
+.bar .promised { background: repeating-linear-gradient(-45deg, var(--accent-mid) 0 4px, var(--accent-soft) 4px 7px); }
+.bar.is-over { background: var(--tint); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+.envelope .bar.is-unset { background: var(--line); }
+.spend { width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+.outside { display: grid; gap: 8px; padding: 0 4px; }
+.outside h3 { margin: 0; font-size: 1rem; }
+.outside li, .budget-history li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; min-height: 48px; }
+.outside small, .budget-history small { display: block; color: var(--soft); }
+.outside li strong, .budget-history strong { font-variant-numeric: tabular-nums; }
+.budget-history { display: grid; }
+.closing { display: grid; gap: 10px; justify-items: start; background: var(--aqua-soft); box-shadow: none; }
+.closing h2::first-letter { text-transform: capitalize; }
+.expense-parts > * + * { margin-top: 12px; }
+.budget-halves, .budget-halves > div { display: grid; gap: 28px; align-content: start; }
+.no-budget { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+@media (min-width: 900px) {
+  .budget-halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

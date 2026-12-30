@@ -1,0 +1,38 @@
+/* Only for the public demo: its introduction, and the label that says the data is invented. */
+.welcome { min-height: 100vh; min-height: 100dvh; display: grid; align-content: start; gap: 56px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom)); }
+.welcome-words { display: grid; justify-items: start; gap: 20px; max-width: 34rem; }
+.welcome h1 { margin-left: -0.05em; font-size: clamp(3.25rem, 17vw, 6rem); line-height: 0.95; letter-spacing: -0.055em; color: var(--accent-deep); }
+.welcome-words > p:not(.hint) { font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
+.welcome-note span { white-space: nowrap; }
+.welcome .primary { min-height: 56px; padding: 0 32px; font-size: 1.0625rem; }
+
+.welcome-parts { gap: 20px; }
+.welcome-parts ul { position: relative; display: grid; }
+.welcome-parts li button { width: 100%; display: grid; grid-template-columns: 24px 1fr 20px; align-items: center; gap: 0 14px; padding: 10px 0 8px; border: 0; border-radius: var(--radius-inner); text-align: left; }
+.welcome-parts button > .icon { color: var(--accent); }
+.welcome-parts button > .icon:last-of-type { width: 20px; height: 20px; color: var(--soft); }
+.welcome-parts strong { display: block; font-size: 1.0625rem; line-height: 1.35; }
+.welcome-parts small { display: block; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--soft); }
+.lane { grid-column: 2 / -1; position: relative; height: 20px; margin-top: 4px; overflow: hidden; container-type: inline-size; }
+.lane::before { content: ''; position: absolute; inset: 9.5px 0 auto; height: 1px; background: var(--line); }
+.lane b { position: absolute; inset-block: 6px; border-radius: 4px; background: var(--mark); opacity: 0.28; }
+.lane .now { opacity: 1; }
+/* The moment that they share: the same mark, at 38 hundredths of every day. */
+.lane::after { content: ''; position: absolute; left: calc(38% - 1px); inset-block: 0; width: 2px; border-radius: 1px; background: var(--ink); }
+@media (hover: hover) { .welcome-parts li button:hover strong { text-decoration: underline 1.5px; text-underline-offset: 4px; } }
+
+@media (min-width: 900px) {
+  .welcome { max-width: 1440px; grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(48px, 7vw, 120px); padding: 48px 64px 56px; }
+  .welcome > .logo { grid-column: 1 / -1; }
+  .welcome-words, .welcome-parts { align-self: end; }
+  .welcome-parts { max-width: 36rem; }
+  .welcome h1 { width: max-content; font-size: clamp(4.5rem, 8.3vw, 8.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lane b { animation: in-step 1100ms var(--ease) 150ms backwards; }
+  @keyframes in-step { from { translate: calc(var(--off) * 1cqw) 0; } }
+}
+
+/* A small label with a full target for a thumb around it. */
+.demo-mark { position: relative; min-height: 28px; padding: 3px 12px; border: 0; background: var(--aqua-soft); color: var(--info); font-size: 0.8125rem; }
+.demo-mark::after { content: ''; position: absolute; inset: -8px 0; }
